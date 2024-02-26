@@ -32,7 +32,7 @@ _**LoginScreen:**_ Small snapshot of the code where the layout of the LoginScree
 
 <img width="356" alt="image" src="https://github.com/robcam1401/SportFitness2024/assets/95500911/98481514-fa32-4671-ab31-5b18d8274ece">
 
-RegScreen/ SignUpScreen : small snapshot of the code where the layout for the signupScreen is implemented. STMP and mailer are used to verification code to the email.
+_**RegScreen/ SignUpScreen :**_ small snapshot of the code where the layout for the signupScreen is implemented. STMP and mailer are used to verification code to the email.
 
 <img width="399" alt="image" src="https://github.com/robcam1401/SportFitness2024/assets/95500911/50b4dba2-ad2c-4edd-90ce-dfaf6be84e02">
 
