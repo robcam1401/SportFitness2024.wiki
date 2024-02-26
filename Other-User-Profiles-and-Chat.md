@@ -13,4 +13,11 @@ on the profile page you are able to look at the number of friends and follows(no
 
 ![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/1aeab2f7-5de5-49ff-adb7-8fe17d14e797)
 
+If we go back the the screen with all of your current friends, by pressing the friends name you will be taken to a chat screen with that friend. 
+
+![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/4a286d37-06a1-4572-9e8f-e1f3311250b0)
+
+
+
+
 
