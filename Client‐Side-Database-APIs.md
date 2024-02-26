@@ -8,7 +8,7 @@ For example, the new_user method in the Insert class inserts a new row into the 
 
 There are two sets of APIs, one given to users, to run on client devices, and one to run on an authentication server that does the real work with the database. This is to put a level of distance between users and the database to prevent exploits and bad insertions.
 
-Client-level method names will be snake-cased.
+Client-level method names will be snake-cased.\n
 Server-level method names are camel-cased.
 ***
 # Classes and Methods
