@@ -8,36 +8,36 @@ For example, the new_user method in the Insert class inserts a new row into the 
 
 There are two sets of APIs, one given to users, to run on client devices, and one to run on an authentication server that does the real work with the database. This is to put a level of distance between users and the database to prevent exploits and bad insertions.
 
-Client-level method names will be snake-cased. \n
+Client-level method names will be snake-cased.
 Server-level method names are camel-cased.
 ***
 # Classes and Methods
 
 ## Insert
-- new_user(user_info)
+- new_account(user_info)
     - the new_user method takes a user_info dictionary and passes it to the necessary system-level insert api.
-    - this method returns nothing as of right now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_video(video_info)
     - the new_video method takes a video_info dictionary and passes it to the necessary system-level insert api.
-    - this method returns nothing as of right now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_content_comment(comment_info)
     - this method takes a comment_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of right now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_video_comment(comment_info)
     - this method takes a comment_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of right now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_content(content_info)
     - takes a content_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - add_friends(friend_info)
     - takes a friend_info dictionary and passes it...
-    - returns nothing as of now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_message(message_info)
     - takes a message_info dictionary and passes it...
-    - returns nothing as of now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_message(message_info, link)
     - takes a message_info dictionary and a link to a picture or video sent in the chat
-    - returns nothing as of now.
+    - this method returns a simple string: "Inserted" if the insert is successful and exceptions if unsuccessful.
 - new_community(community_info)
     - takes a community_info dictionary
 - new_comm_message(message_info)
