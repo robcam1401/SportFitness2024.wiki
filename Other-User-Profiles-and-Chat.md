@@ -20,7 +20,7 @@ If we go back the the screen with all of your current friends, by pressing the f
 
 
 The implementation of the friend list uses a list builder to create multiple instances of the helper file that create the boxes.
-The right is the code for the list builder and the left is the code for the helper file.
+The second is the code for the list builder and the first is the code for the helper file.
 ![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/ad954360-b34a-4bbe-86c9-93a62989c07f)
 ![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/2df8fd7f-6976-4da0-a81c-13822cd2bd6a)
 
