@@ -25,6 +25,7 @@ PostWidget: A reusable component for displaying individual posts in the feed.
 Service: Represents a service offered by the user.
 Resource: Represents a resource related to a service, such as a lesson or analysis session.
 Appointment: Represents an appointment booked by a user.
-<img width="853" alt="Screenshot 2024-02-26 at 2 27 45 PM" 
 
-src="https://github.com/robcam1401/SportFitness2024/assets/103265502/5c7648c2-139e-419d-a64f-15dccff99a02">
+
+<img width="853" alt="Screenshot 2024-02-26 at 2 27 45 PM" src="https://github.com/robcam1401/SportFitness2024/assets/103265502/fc73047a-1c53-471b-8ab4-49a0b1869fd5">
+
