@@ -4,20 +4,20 @@ The Profile widget is a Flutter widget designed to display a user's profile info
 ## Usage
 To use the Profile widget in your Flutter application, follow these steps:
 
-#Import the necessary dependencies:
-dart
-Copy code
-import 'package:flutter/material.dart';
-import 'lesson_booking_page.dart'; 
-
 ##Features
-Profile Picture: Displays the user's profile picture.
-Name and Bio: Shows the user's name and a short bio.
-Follower and Following Counts: Displays the number of followers and following count for the user.
-Tabbed View: Utilizes tabs to switch between different sections, such as a feed and services offered.
-Feed Tab: Displays a scrollable feed of posts.
-Services Tab: Lists various services offered by the user, each with selectable resources.
-Props
+#Profile Picture: 
+Displays the user's profile picture.
+# Name and Bio: 
+Shows the user's name and a short bio.
+#Follower and Following Counts: 
+Displays the number of followers and following count for the user.
+#Tabbed View: 
+Utilizes tabs to switch between different sections, such as a feed and services offered.
+#Feed Tab: 
+Displays a scrollable feed of posts.
+#Services Tab: 
+Lists various services offered by the user, each with selectable resources.
+#Props
 The Profile widget does not accept any props directly.
 
 ## Child Components
