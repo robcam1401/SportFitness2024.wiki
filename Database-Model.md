@@ -1,62 +1,130 @@
-# Overview
+The database used for storing user accounts and uploaded content is built with MySql, hosted on the Google Cloud.
+This is a rough-ish description of every included table and attribute, along with foreign keys.
 
-There are several API classes: Insert, Query, Delete, and Modify contained in the sqlInterface.py file.
 
-Each class contains several methods to do what the class specifies for each applicable table.
 
-For example, the new_user method in the Insert class inserts a new row into the UserAccount table, with values specified in a dictionary.
+A user account has a full name, username, password, email, phone number, age, uploaded content, bookmarked content, liked content, comments, and optionally paypal information and google account integration
 
-There are two sets of APIs, one given to users, to run on client devices, and one to run on an authentication server that does the real work with the database. This is to put a level of distance between users and the database to prevent exploits and bad insertions.
+A user is identified by their unique id-number (key), their unique username/email/phone#
+A user has a non-unique age/password
+A user has many unique uploaded content
+A user has many unique liked content and bookmarked content
+A user has many non-unique comments, identified by a comment id and username key pair
 
-Client-level method names will be underscored between words.
-Server-level method names are camel-cased.
-***
-# Classes and Methods
+Attributes are listed as name : datatype(size)
+A datatype of str(255) (usually) denotes a file/html link
 
-## Insert
-- new_user(user_info)
-    - the new_user method takes a user_info dictionary and passes it to the necessary system-level insert api.
-    - this method returns nothing as of right now.
-- new_video(video_info)
-    - the new_video method takes a video_info dictionary and passes it to the necessary system-level insert api.
-    - this method returns nothing as of right now.
-- new_content_comment(comment_info)
-    - this method takes a comment_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of right now.
-- new_video_comment(comment_info)
-    - this method takes a comment_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of right now.
-- new_content(content_info)
-    - takes a content_info dictionary and passes it to the necessary system-level api.
-    - returns nothing as of now.
-- add_friends(friend_info)
-    - takes a friend_info dictionary and passes it...
-    - returns nothing as of now.
-- new_message(message_info)
-    - takes a message_info dictionary and passes it...
-    - returns nothing as of now.
-- new_message(message_info, link)
-    - takes a message_info dictionary and a link to a picture or video sent in the chat
-    - returns nothing as of now.
-- new_community(community_info)
-    - takes a community_info dictionary
-- new_comm_message(message_info)
-    - takes a message_info dictionary
-- new_comm_message(message_info)
-    - takes a message_info dictionary and a link to a picture or video sent in the chat
-- new_event(event_info)
-    - takes an event_info dictionary
-## Query
-- account_info(account_number)
-    - returns a cursor object containing a single row of the UserAccount table associated with the specified account number
-    - the cursor can be interacted with to retrieve specific values: cursor["Item"] and can be iterated with larger queried sets
+- Account Table
+    - Account Number : int(32) (key)
+    - Username : str(15) (unique)
+    - email : str(32) (unique)
+    - phone # : int(11) (unique)
+    - first name : str(15)
+    - middle initial : str(1)
+    - last name : str(15)
+    - password : int/str
+    - age/dob : date
+    - paypal info (optional)
+    - google info (optional)
 
-- account_videos_date_desc(account_number, " DESC")
-    - returns a cursor object containing one or more rows of the videos table associated with the specified account number
-    - the list is organized by date from most recent to least recent, " DESC" is passed on to the sql query to order the videos descending
+- User Profile Table
+    - Account Number : int(32) (key)
+    - Profile Picture : str(255)
+    - Profile Banner : str(255)
+    - Biography : str(255)
+    - Phone number : int(11)
+    - Email : text(50)
 
-- account_videos_date_desc(account_number, "")
-    - returns a cursor object containing one or more rows of the videos table associated with the specified account number
-    - the list is organized by date from least recent to most recent, "" is passed on to the sql query to order the videos ascending
+- User Settings table
+    - Account Number : int(32) (key)
+    - Account Privacy : int(3)
 
-- 
+- Video Table
+    - Video ID : int(32) (key)
+    - Video link : str(255)
+    - Associated Account Number : int(32)
+    - Title : str(255)
+    - Description : str(255)
+    - Category : str(15)
+    - views : int(32)
+    - Post date : date
+    - Thumbnail : str(255)
+
+- Comment Table
+    - Comment ID : int(32) (key)
+    - Associated Account Number : int(32)
+    - Comment body : str(255)
+    - Post date : date
+    - Video Comment : int(32) //used if the comment is left on a video, points to the video ID
+    - Content Comment : int(32) //used if the comment is left on a misc content page, points to the content ID
+    - Thread parent pointer : int(32) //(another comment ID)
+    - edited : bool
+
+- Other content Table
+    - Content ID : int(32) (key)
+    - Category : str(15)
+    - Associated Account Number : int(32)
+    - Content body/description : str(255)
+    - Link : str(255) (optional) //optional link to pictures/videos/other
+    - Upload Date : date
+
+- Friends Table
+    - User1 ID : int(32) (lower number when hashed)
+    - User2 ID : int(32) (higher number when hashed)
+    - friend pair ID : int(32) (key)
+
+- Friend Message Table
+    - friend pair ID : int(32) (key)
+    - message body : str(255)
+    - timestamp : date/time
+    - sent from : int(32) (user ID)
+    - link : str(255) (optional) // optional link for pictures/video
+
+- Communities Table
+    - Community ID : int(32) (key)
+    - Name : str(25)
+    - Description : str(255)
+    - User Owner : int(32)
+
+- Community Messages Table
+    - Community ID : int(32) (key)
+    - Message ID : int(32)
+    - Message Body : str(255)
+    - link : str(255) (optional) //optional link for pictures/videos sent
+    - timestamp : date/time
+    - sent from : int(32) (user ID)
+
+- Events Table 
+    - Event ID : int(32) (key)
+    - Name : str(25)
+    - Description : str(255)
+    - timestamp : date/time
+    - scheduled time : date/time
+    - location : text(255) //address
+    - poster ID : int(32)
+    - category : str(15)
+
+
+Foreign Keys:
+    AssociatedAccountNumber(User Profile,User Settings,Video,Comment,Content,Friends,FriendMessages,Communities,Community Messages,Events),
+        refer to UserAccount - Account Number
+    VideoComment(comments)
+        refers to Video - Video ID
+    ContentComment(comments)
+        refers to Comments - Content ID
+    ThreadParent(comments)
+        refers to Comments - Comment ID
+    User1ID,User2ID(Friends)
+        refers to UserAccount - Account Number
+    PairID(Friend Messages)
+        refers to Friends - PairID
+    SentUser(Friend Messages)
+        refers to UserAccount - Account Number
+    CreatedUser(Communities)
+        refers to UserAccount - Account Number
+    Community ID(CommMessages)
+        refers to Communities - Community ID
+    SentUser(CommMessages)
+        refers to UserAccount - Account Number
+    Poster ID(Events)
+        refers to UserAccount - Account Number
