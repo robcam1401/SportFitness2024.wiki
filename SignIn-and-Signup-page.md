@@ -17,7 +17,7 @@ The **signUp button** in both welcome page and logIn page navigates to signUp pa
 <img width="188" alt="image" src="https://github.com/robcam1401/SportFitness2024/assets/95500911/4e24abde-d41b-47d5-ba91-8ce171675c8d">
 
 
-In case you forget the password we have the option where you can click the **forgot password** option in the login page and will be navigated to the page where you enter the email associated with your account and then a link will be send using which you can reset the password and login with the new password.
+In case you forget the password we have the option where you can click the **forgot password** option in the login page and will be navigated to the page where you enter the email associated with your account and then a code will be send to your email and when you enter that code it will navigate you to the page where you can enter your new password and login.
 
 <img width="181" alt="image" src="https://github.com/robcam1401/SportFitness2024/assets/95500911/7967d2e9-9f1a-4b63-aa52-b1e102ba4f78">
 
