@@ -22,3 +22,8 @@ Have used a list to duplicate the content in the feed so we can scroll through i
 ![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/d15099c4-59a4-494e-bd5a-a349ab24f64e)
 
 
+**Code:** Using Share_plus dependency we can implement communication outside the app.
+![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/65a27653-49ec-4720-b749-e723c1fff289)
+
+
+
