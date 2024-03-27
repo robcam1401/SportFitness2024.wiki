@@ -14,3 +14,11 @@ _**FeedPage:**_ Small snapshot of the code used for the overall layout of the Fe
 
 Have used a list to duplicate the content in the feed so we can scroll through it which will later be updated with the real content.
 
+
+
+
+
+**Share button:** allows the user to communicate outside the app.
+![image](https://github.com/robcam1401/SportFitness2024/assets/114763584/d15099c4-59a4-494e-bd5a-a349ab24f64e)
+
+
