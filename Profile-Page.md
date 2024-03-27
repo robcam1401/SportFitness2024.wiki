@@ -17,6 +17,7 @@ Utilizes tabs to switch between different sections, such as a feed and services 
 Displays a scrollable feed of posts.
 ### Services Tab: 
 Lists various services offered by the user, each with selectable resources.
+
 ### Props
 The Profile widget does not accept any props directly.
 
